@@ -145,7 +145,7 @@ jobs:
       github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     name: Prune superseded bundle layer caches
     needs: bundle_images
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions:
       packages: write
@@ -163,7 +163,7 @@ jobs:
   shim_artifact:
     if: github.repository == 'perplexityai/SPACE'
     name: Build containerd shim artifact
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     timeout-minutes: 30

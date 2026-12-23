@@ -30,7 +30,7 @@ jobs:
   guidebook:
     if: github.repository == 'perplexityai/SPACE'
     name: SPACE Guide
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions:
       contents: read
@@ -254,7 +254,7 @@ jobs:
   dependency_vetting:
     if: github.repository == 'perplexityai/SPACE'
     name: Rust dependency checks
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 25
     steps:
       - name: Check out SPACE

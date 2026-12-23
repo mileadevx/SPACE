@@ -42,7 +42,7 @@ jobs:
         github.event.pull_request.author_association || github.event.issue.author_association) &&
       (github.event.pull_request.user.type || github.event.issue.user.type) != 'Bot'
     name: Thank the contributor and mark for triage
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions:
       issues: write
@@ -136,7 +136,7 @@ jobs:
       !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'),
         github.event.pull_request.author_association || github.event.issue.author_association)
     name: Post the reply for the triage decision
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions:
       issues: write

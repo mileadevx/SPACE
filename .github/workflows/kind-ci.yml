@@ -167,7 +167,7 @@ jobs:
     if: github.repository == 'perplexityai/SPACE' && github.event_name == 'push' && github.ref == 'refs/heads/main'
     name: Publish shared Kind Rust artifacts
     needs: rust_artifacts
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     continue-on-error: true
     steps:
