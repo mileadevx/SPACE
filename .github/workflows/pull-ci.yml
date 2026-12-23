@@ -45,7 +45,7 @@ jobs:
   kind_paths:
     if: github.repository == 'perplexityai/SPACE'
     name: Select Kind smoke
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     outputs:
       needed: ${{ steps.select.outputs.needed }}
@@ -83,7 +83,7 @@ jobs:
   space-pull-ci:
     if: always() && github.repository == 'perplexityai/SPACE'
     name: space-pull-ci
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     needs:
       - rust_static
       - common

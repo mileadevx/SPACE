@@ -24,7 +24,7 @@ jobs:
   ci_image:
     if: github.repository == 'perplexityai/SPACE'
     name: Publish the CI image
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 45
     permissions:
       contents: read
@@ -48,7 +48,7 @@ jobs:
   kind_node_image:
     if: github.repository == 'perplexityai/SPACE'
     name: Publish the Kind node image
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     permissions:
       contents: read
@@ -74,7 +74,7 @@ jobs:
   mirror_images:
     if: github.repository == 'perplexityai/SPACE'
     name: Mirror third-party CI images
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     permissions:
       contents: read
@@ -133,7 +133,7 @@ jobs:
   guest_kernel_inputs:
     if: github.repository == 'perplexityai/SPACE'
     name: Hash guest kernel inputs
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     outputs:
       hash: ${{ steps.hash.outputs.hash }}
@@ -167,7 +167,7 @@ jobs:
     if: github.repository == 'perplexityai/SPACE'
     name: Build and QEMU-smoke guest kernel
     needs: guest_kernel_inputs
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     # A marker hit takes a minute and a cold build about 30. The worst case
     # with Docker Hub and snapshot.ubuntu.com working, GHCR answering manifests
     # but stalling every download, costs about 156 minutes: each deadline in
@@ -217,7 +217,7 @@ jobs:
     if: github.repository == 'perplexityai/SPACE' && needs.kind_smoke.result == 'success'
     name: Export the Kind runtime image cache
     needs: kind_smoke
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 45
     continue-on-error: true
     permissions:
@@ -361,7 +361,7 @@ jobs:
     needs:
       - rust_static
       - common
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions:
       actions: write
@@ -391,7 +391,7 @@ jobs:
   space-ci:
     if: always() && github.repository == 'perplexityai/SPACE'
     name: space-ci
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     needs:
       - rust_static
       - common
@@ -427,7 +427,7 @@ jobs:
     name: Notify Slack on main CI failure
     needs:
       - space-ci
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     permissions:
       actions: read
       contents: read

@@ -53,7 +53,7 @@ env:
 jobs:
   validate:
     name: Validate reference roots
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     steps:
       - name: Check out SPACE
@@ -139,7 +139,7 @@ jobs:
       && github.event_name != 'pull_request'
       && vars.REFERENCE_DEPLOYMENT_ROLE_ARN != ''
       && vars.REFERENCE_TF_STATE_BUCKET != ''
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     # A Kubernetes minor bump runs the control-plane upgrade (60 minutes at
     # most), the node-level addons (20), the node-group rolls (40, or 80 if the
     # same apply also resizes a pool) and coredns (20) in sequence: 180 at most.
@@ -295,7 +295,7 @@ jobs:
     name: Plan, apply and verify the reference add-ons
     needs: apply
     if: needs.apply.outputs.cluster_ready == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     # The EBS CSI and metrics-server addons apply in parallel, 10 minutes per
     # create, update or delete (20 to replace a tainted one); then
     # PostgreSQL's release waits up to 10 per install or uninstall (20 to
@@ -402,7 +402,7 @@ jobs:
     # A job stopped by timeout-minutes or a runner loss can conclude as either
     # failed or cancelled; report both.
     if: (failure() || cancelled()) && github.event_name == 'schedule' && github.repository == 'perplexityai/SPACE'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions: {}
     # The repository has issues turned off, so failures go where main CI's do.
