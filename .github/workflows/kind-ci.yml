@@ -24,7 +24,7 @@ jobs:
   rust_artifacts:
     if: github.repository == 'perplexityai/SPACE'
     name: Build shared Kind Rust artifacts
-    runs-on: ubuntu-24.04-16core
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 60
     steps:
       - name: Check out SPACE
@@ -268,7 +268,7 @@ jobs:
       # rather than inherited so a default change cannot alter the shards
       # silently.
       SPACE_KIND_TELEMETRY_MODE: otel
-    runs-on: ubuntu-24.04-16core
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 180
     steps:
       - name: Check out SPACE

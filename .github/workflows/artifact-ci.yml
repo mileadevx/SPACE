@@ -48,19 +48,19 @@ jobs:
           # Rust release builds retain the large runner for its build disk;
           # the UI and rollout-manager bundles do not compile the workspace.
           - feature: worker
-            runner: ubuntu-24.04-16core
+            runner: self-hosted
           - feature: builder
-            runner: ubuntu-24.04-16core
+            runner: self-hosted
           - feature: api
-            runner: ubuntu-24.04-16core
+            runner: self-hosted
           - feature: data-plane
-            runner: ubuntu-24.04-16core
+            runner: self-hosted
           - feature: cluster-controller
-            runner: ubuntu-24.04-16core
+            runner: self-hosted
           - feature: ui
-            runner: ubuntu-24.04
+            runner: self-hosted
           - feature: rollout-mng
-            runner: ubuntu-24.04
+            runner: self-hosted
     env:
       CI: true
       # Publishing stays off until SPACE_ECR_PUSH_ROLE_ARN is set from the

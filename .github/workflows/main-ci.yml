@@ -283,7 +283,7 @@ jobs:
   kind_rust_state:
     if: github.repository == 'perplexityai/SPACE' && vars.SPACE_KIND_RUST_STATE != 'off'
     name: Save the Kind Rust build state
-    runs-on: ubuntu-24.04-16core
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 45
     permissions:
       contents: read
