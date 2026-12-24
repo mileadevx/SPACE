@@ -24,12 +24,12 @@ jobs:
         include:
           - name: Rust format
             command: bash ci/scripts/run-rust-checks.sh fmt
-            runner: ubuntu-24.04
+            runner: self-hosted
             rust_cache: false
             timeout: 15
           - name: Rust clippy
             command: bash ci/scripts/run-rust-checks.sh clippy
-            runner: ubuntu-24.04-16core
+            runner: self-hosted
             rust_cache: true
             rust_cache_key: clippy
             rust_cache_size: 2G
@@ -44,7 +44,7 @@ jobs:
           # family would replace and trim each other's snapshots.
           - name: Rust isolated crates
             command: bash ci/scripts/run-rust-checks.sh isolated-crates
-            runner: ubuntu-24.04-16core
+            runner: self-hosted
             rust_cache: true
             rust_cache_key: isolated-crates
             rust_cache_size: 2G

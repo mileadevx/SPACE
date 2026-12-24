@@ -147,7 +147,7 @@ jobs:
   api_reference:
     if: github.repository == 'perplexityai/SPACE'
     name: Documentation site
-    runs-on: ubuntu-24.04-16core
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     steps:
       - name: Check out SPACE
@@ -312,7 +312,7 @@ jobs:
             command: bash ci/scripts/run-rust-checks.sh tests-unprivileged
             # The full all-targets/all-features graph exhausts the standard
             # runner's 14 GB disk before linking the workspace test binaries.
-            runner: ubuntu-24.04-16core
+            runner: self-hosted
             docker_access: false
             host_network: false
             privileged: false
@@ -331,7 +331,7 @@ jobs:
             timeout: 120
           - name: Go shim
             command: bash ci/scripts/run-shim-checks.sh
-            runner: ubuntu-24.04
+            runner: self-hosted
             docker_access: false
             host_network: false
             privileged: false
@@ -339,7 +339,7 @@ jobs:
             timeout: 30
           - name: Python tests
             command: bash ci/scripts/run-python-tests.sh
-            runner: ubuntu-24.04
+            runner: self-hosted
             docker_access: true
             host_network: true
             privileged: false
@@ -348,7 +348,7 @@ jobs:
             timeout: 30
           - name: Shell tests
             command: bash ci/scripts/run-shell-tests.sh
-            runner: ubuntu-24.04
+            runner: self-hosted
             docker_access: false
             host_network: false
             privileged: false
@@ -367,7 +367,7 @@ jobs:
               bash ci/scripts/check-migration-isolation-per-commit.sh "$migration_base";
               else bash scripts/check-postgres-migrations-isolated.sh; fi &&
               bash scripts/check-postgres-migrations-squawk.sh
-            runner: ubuntu-24.04
+            runner: self-hosted
             docker_access: false
             host_network: false
             privileged: false
@@ -377,7 +377,7 @@ jobs:
             command: >-
               bash scripts/netgtw/traffic/run.sh &&
               NETGTW_TRAFFIC_SKIP_BUILD=1 python3 scripts/netgtw/traffic/tls-authority/run.py
-            runner: ubuntu-24.04
+            runner: self-hosted
             docker_access: false
             host_network: true
             privileged: true
