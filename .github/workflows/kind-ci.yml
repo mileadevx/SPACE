@@ -24,7 +24,7 @@ jobs:
   rust_artifacts:
     if: github.repository == 'perplexityai/SPACE'
     name: Build shared Kind Rust artifacts
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 60
     steps:
       - name: Check out SPACE
@@ -167,7 +167,7 @@ jobs:
     if: github.repository == 'perplexityai/SPACE' && github.event_name == 'push' && github.ref == 'refs/heads/main'
     name: Publish shared Kind Rust artifacts
     needs: rust_artifacts
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 30
     continue-on-error: true
     steps:
@@ -268,7 +268,7 @@ jobs:
       # rather than inherited so a default change cannot alter the shards
       # silently.
       SPACE_KIND_TELEMETRY_MODE: otel
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 180
     steps:
       - name: Check out SPACE

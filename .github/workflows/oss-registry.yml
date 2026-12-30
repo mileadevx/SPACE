@@ -24,7 +24,7 @@ jobs:
   validate:
     if: github.repository == 'perplexityai/SPACE'
     name: Validate the OSS registry root and ECR module
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 15
     steps:
       - name: Check out SPACE

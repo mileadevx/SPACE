@@ -30,7 +30,7 @@ jobs:
   bundle_images:
     if: github.repository == 'perplexityai/SPACE'
     name: Build ${{ matrix.feature }} image
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.runner == 'ubuntu-24.04' && vars.CI_LINUX_RUNNER || matrix.runner }}
     timeout-minutes: 120
     # Reads the third-party image mirror (ci/mirrored-images.txt) and the layer
     # cache below; packages: write lets main's run refresh that cache, and the
@@ -48,19 +48,19 @@ jobs:
           # Rust release builds retain the large runner for its build disk;
           # the UI and rollout-manager bundles do not compile the workspace.
           - feature: worker
-            runner: self-hosted
+            runner: ubuntu-latest
           - feature: builder
-            runner: self-hosted
+            runner: ubuntu-latest
           - feature: api
-            runner: self-hosted
+            runner: ubuntu-latest
           - feature: data-plane
-            runner: self-hosted
+            runner: ubuntu-latest
           - feature: cluster-controller
-            runner: self-hosted
+            runner: ubuntu-latest
           - feature: ui
-            runner: self-hosted
+            runner: ubuntu-24.04
           - feature: rollout-mng
-            runner: self-hosted
+            runner: ubuntu-24.04
     env:
       CI: true
       # Publishing stays off until SPACE_ECR_PUSH_ROLE_ARN is set from the
@@ -145,7 +145,7 @@ jobs:
       github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     name: Prune superseded bundle layer caches
     needs: bundle_images
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 10
     permissions:
       packages: write
@@ -163,7 +163,7 @@ jobs:
   shim_artifact:
     if: github.repository == 'perplexityai/SPACE'
     name: Build containerd shim artifact
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-24.04' }}
     permissions:
       contents: read
     timeout-minutes: 30
